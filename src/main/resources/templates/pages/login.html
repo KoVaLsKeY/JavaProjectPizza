@@ -1,0 +1,55 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layout}"
+     layout:fragment="content"
+>
+    <div class="auth-main">
+        <section class="auth-card">
+            <div class="auth-heading">
+                <h1>Vitajte späť!</h1>
+            </div>
+
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="email">E-mailová adresa</label>
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="vas@email.sk"
+                            required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Heslo</label>
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Zadajte svoje heslo"
+                            required
+                    />
+                </div>
+
+                <div class="auth-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember" />
+                        Zapamätať si ma
+                    </label>
+
+                    <a href="#" class="auth-link">Zabudnuté heslo?</a>
+                </div>
+
+                <button type="submit" class="auth-submit">Prihlásiť sa</button>
+            </form>
+
+            <div class="auth-divider">ALEBO</div>
+
+            <div class="auth-bottom">
+                Nemáte ešte účet?
+                <a href="register.html" class="auth-link">Zaregistrujte sa</a>
+            </div>
+        </section>
+    </div>
+</div>
