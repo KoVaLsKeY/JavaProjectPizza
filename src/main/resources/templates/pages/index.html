@@ -1,0 +1,294 @@
+<main xmlns:th="http://www.thymeleaf.org"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layout}"
+     layout:fragment="content"
+>
+    <div class="breadcrumb">Domov / <span>Pizza</span></div>
+
+    <div class="page-heading">
+        <div>
+            <h1>Naša pizza</h1>
+            <p>Vyberte si svoju obľúbenú pizzu z našej ponuky.</p>
+        </div>
+    </div>
+
+    <div class="catalog-layout">
+        <!-- FILTERS -->
+
+        <aside class="filters">
+            <div class="filter-heading">
+                <h2>Filtre</h2>
+                <a href="#" class="clear-filters">Vymazať</a>
+            </div>
+
+            <div class="filter-group">
+                <h3>Cena (€)</h3>
+
+                <div class="price-inputs">
+                    <input type="number" placeholder="Od" />
+                    <span>-</span>
+                    <input type="number" placeholder="Do" />
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Štítky</h3>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Bestseller</label>
+                </div>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Novinka</label>
+                </div>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Bez mäsa</label>
+                </div>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Pikantná</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Veľkosť</h3>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Malá (25 cm)</label>
+                </div>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Stredná (32 cm)</label>
+                </div>
+
+                <div class="filter-option">
+                    <label><input type="checkbox" /> Veľká (40 cm)</label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PIZZA CATALOG -->
+
+        <section class="catalog">
+            <div class="catalog-toolbar">
+                <div class="category-tags">
+                    <a href="#" class="category-tag active">Všetky</a>
+                    <a href="#" class="category-tag">Klasické</a>
+                    <a href="#" class="category-tag">Vegetariánske</a>
+                    <a href="#" class="category-tag">Špeciálne</a>
+                </div>
+
+                <select class="sort-select">
+                    <option>Najlacnejšie</option>
+                    <option>Najdrahšie</option>
+                    <option>Najnovšie</option>
+                </select>
+            </div>
+
+            <div class="pizza-grid">
+                <!-- PIZZA 1 -->
+
+                <article class="pizza-card">
+                    <div class="pizza-image">
+                        <img
+                                src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600"
+                                alt="Pizza Margherita"
+                        />
+                    </div>
+
+                    <div class="pizza-content">
+                        <div class="pizza-title-row">
+                            <h2 class="pizza-title">Margherita</h2>
+                            <span class="pizza-price">7,90 €</span>
+                        </div>
+
+                        <p class="pizza-description">
+                            Paradajkový základ, mozzarella, čerstvá bazalka, olivový olej.
+                        </p>
+
+                        <div class="pizza-tags">
+                            <span class="tag vegetarian">Vegetariánska</span>
+                            <span class="tag">Klasická</span>
+                        </div>
+
+                        <div class="pizza-footer">
+                            <span class="pizza-size">32 cm</span>
+                            <button class="add-btn">+ Pridať</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PIZZA 2 -->
+
+                <article class="pizza-card">
+                    <div class="pizza-image">
+                        <img
+                                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+                                alt="Pizza Pepperoni"
+                        />
+                    </div>
+
+                    <div class="pizza-content">
+                        <div class="pizza-title-row">
+                            <h2 class="pizza-title">Pepperoni</h2>
+                            <span class="pizza-price">9,50 €</span>
+                        </div>
+
+                        <p class="pizza-description">
+                            Paradajkový základ, mozzarella, pikantná saláma pepperoni.
+                        </p>
+
+                        <div class="pizza-tags">
+                            <span class="tag spicy">Pikantná</span>
+                            <span class="tag">Bestseller</span>
+                        </div>
+
+                        <div class="pizza-footer">
+                            <span class="pizza-size">32 cm</span>
+                            <button class="add-btn">+ Pridať</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PIZZA 3 -->
+
+                <article class="pizza-card">
+                    <div class="pizza-image">
+                        <img
+                                src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600"
+                                alt="Pizza Quattro Formaggi"
+                        />
+                    </div>
+
+                    <div class="pizza-content">
+                        <div class="pizza-title-row">
+                            <h2 class="pizza-title">Quattro Formaggi</h2>
+                            <span class="pizza-price">10,20 €</span>
+                        </div>
+
+                        <p class="pizza-description">
+                            Mozzarella, gorgonzola, parmezán, údený syr.
+                        </p>
+
+                        <div class="pizza-tags">
+                            <span class="tag vegetarian">Vegetariánska</span>
+                            <span class="tag">Špeciálna</span>
+                        </div>
+
+                        <div class="pizza-footer">
+                            <span class="pizza-size">32 cm</span>
+                            <button class="add-btn">+ Pridať</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PIZZA 4 -->
+
+                <article class="pizza-card">
+                    <div class="pizza-image">
+                        <img
+                                src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=600"
+                                alt="Pizza Prosciutto"
+                        />
+                    </div>
+
+                    <div class="pizza-content">
+                        <div class="pizza-title-row">
+                            <h2 class="pizza-title">Prosciutto</h2>
+                            <span class="pizza-price">9,20 €</span>
+                        </div>
+
+                        <p class="pizza-description">
+                            Paradajkový základ, mozzarella, šunka, šampiňóny.
+                        </p>
+
+                        <div class="pizza-tags">
+                            <span class="tag">Klasická</span>
+                            <span class="tag">Obľúbená</span>
+                        </div>
+
+                        <div class="pizza-footer">
+                            <span class="pizza-size">32 cm</span>
+                            <button class="add-btn">+ Pridať</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PIZZA 5 -->
+
+                <article class="pizza-card">
+                    <div class="pizza-image">
+                        <img
+                                src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600"
+                                alt="Pizza Vegetariana"
+                        />
+                    </div>
+
+                    <div class="pizza-content">
+                        <div class="pizza-title-row">
+                            <h2 class="pizza-title">Vegetariana</h2>
+                            <span class="pizza-price">8,80 €</span>
+                        </div>
+
+                        <p class="pizza-description">
+                            Mozzarella, paprika, kukurica, olivy, červená cibuľa.
+                        </p>
+
+                        <div class="pizza-tags">
+                            <span class="tag vegetarian">Vegetariánska</span>
+                            <span class="tag">Novinka</span>
+                        </div>
+
+                        <div class="pizza-footer">
+                            <span class="pizza-size">32 cm</span>
+                            <button class="add-btn">+ Pridať</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PIZZA 6 -->
+
+                <article class="pizza-card">
+                    <div class="pizza-image">
+                        <img
+                                src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600"
+                                alt="Pizza Funghi"
+                        />
+                    </div>
+
+                    <div class="pizza-content">
+                        <div class="pizza-title-row">
+                            <h2 class="pizza-title">Funghi</h2>
+                            <span class="pizza-price">8,50 €</span>
+                        </div>
+
+                        <p class="pizza-description">
+                            Paradajkový základ, mozzarella, čerstvé šampiňóny.
+                        </p>
+
+                        <div class="pizza-tags">
+                            <span class="tag vegetarian">Vegetariánska</span>
+                            <span class="tag">Klasická</span>
+                        </div>
+
+                        <div class="pizza-footer">
+                            <span class="pizza-size">32 cm</span>
+                            <button class="add-btn">+ Pridať</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- PAGINATION -->
+
+            <div class="pagination">
+                <a href="#" class="page-number">‹</a>
+                <a href="#" class="page-number active">1</a>
+                <a href="#" class="page-number">2</a>
+                <a href="#" class="page-number">3</a>
+                <a href="#" class="page-number">›</a>
+            </div>
+        </section>
+    </div>
+</main>

@@ -1,0 +1,22 @@
+<header th:fragment="header">
+    <div class="header-container">
+        <a th:href="@{/}" class="brand">
+            <img class="brand-logo" th:src="@{/images/logo.webp}" alt="logo"></img>
+            <div class="brand-name">
+                Pizzeria Konštantína<br />
+                Filozofa v Nitre
+            </div>
+        </a>
+
+        <nav>
+            <a th:href="@{/}">Pizza</a>
+            <a href="#">Produkty</a>
+            <a href="#">O nás</a>
+        </nav>
+
+        <div class="header-actions">
+            <a th:href="@{/register}" class="account-btn">Registrácia</a>
+            <a th:href="@{/login}" class="cart-btn">Prihlásenie</a>
+        </div>
+    </div>
+</header>

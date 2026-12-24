@@ -1,0 +1,62 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layout}"
+     layout:fragment="content"
+>
+    <div class="auth-main">
+        <section class="auth-card">
+            <div class="auth-heading">
+                <h1>Vytvorte si účet</h1>
+            </div>
+
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="email">E-mailová adresa</label>
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="vas@email.sk"
+                            required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Heslo</label>
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Vytvorte si heslo"
+                            required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Potvrdenie hesla</label>
+                    <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            placeholder="Zopakujte svoje heslo"
+                            required
+                    />
+                </div>
+
+                <label class="auth-terms">
+                    <input type="checkbox" required />
+                    <span>
+                  Súhlasím so spracovaním osobných údajov a podmienkami používania.
+                </span>
+                </label>
+
+                <button type="submit" class="auth-submit">Vytvoriť účet</button>
+            </form>
+
+            <div class="auth-bottom">
+                Už máte účet?
+                <a href="login.html" class="auth-link">Prihláste sa</a>
+            </div>
+        </section>
+    </div>
+</div>

@@ -3,7 +3,6 @@ package org.example.javaprojectpizza;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-String sc = "asdf";
 @SpringBootApplication
 public class JavaProjectPizzaApplication {
 
