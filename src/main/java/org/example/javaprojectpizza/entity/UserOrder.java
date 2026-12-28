@@ -17,10 +17,6 @@ public class UserOrder {
     @Column(name = "id")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id", nullable = false)
-    private User customer;
-
     @Column(name = "full_user_name", nullable = false, length = 110)
     private String fullUserName;
 
@@ -47,12 +43,22 @@ public class UserOrder {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // Relácie
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private User customer;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "courier_id")
+    private User assignedCourier;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cook_id")
+    private User assignedCook;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @OrderBy("createdAt ASC, id ASC")
     private List<OrderStatus> statuses = new ArrayList<>();
-
-    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-    private AssignedTo assignedTo;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<OrderItem> items = new ArrayList<>();
@@ -148,12 +154,20 @@ public class UserOrder {
         this.statuses = statuses;
     }
 
-    public AssignedTo getAssignedTo() {
-        return assignedTo;
+    public User getAssignedCourier() {
+        return assignedCourier;
     }
 
-    public void setAssignedTo(AssignedTo assignedTo) {
-        this.assignedTo = assignedTo;
+    public void setAssignedCourier(User assignedCourier) {
+        this.assignedCourier = assignedCourier;
+    }
+
+    public User getAssignedCook() {
+        return assignedCook;
+    }
+
+    public void setAssignedCook(User assignedCook) {
+        this.assignedCook = assignedCook;
     }
 
     public List<OrderItem> getItems() {
