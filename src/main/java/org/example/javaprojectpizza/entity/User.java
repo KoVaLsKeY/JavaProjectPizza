@@ -2,7 +2,6 @@ package org.example.javaprojectpizza.entity;
 
 import jakarta.persistence.*;
 import org.example.javaprojectpizza.enums.UserRole;
-import org.example.javaprojectpizza.enums.UserRoleConverter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -48,25 +47,28 @@ public class User {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
-    @Convert(converter = UserRoleConverter.class)
+    @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, columnDefinition = "ENUM('user', 'courier', 'cook', 'admin')")
-    private UserRole role = UserRole.USER;
+    private UserRole role = UserRole.CUSTOMER;
 
     // Relácie
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Cart cart;
+
+    @OneToMany(mappedBy = "user_order", cascade = CascadeType.REMOVE)
+    private List<UserOrder> orders;
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Discount> discounts = new ArrayList<>();
 
-    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
-    private List<UserOrder> orders = new ArrayList<>();
+    @OneToMany(mappedBy = "customer")
+    private List<UserOrder> customerOrders = new ArrayList<>();
 
-    @OneToMany(mappedBy = "cook", fetch = FetchType.LAZY)
-    private List<AssignedTo> cookAssignments = new ArrayList<>();
+    @OneToMany(mappedBy = "cook")
+    private List<UserOrder> cookOrders = new ArrayList<>();
 
-    @OneToMany(mappedBy = "courier", fetch = FetchType.LAZY)
-    private List<AssignedTo> courierAssignments = new ArrayList<>();
+    @OneToMany(mappedBy = "courier")
+    private List<UserOrder> courierOrders = new ArrayList<>();
 
     public User() {
     }
@@ -187,20 +189,16 @@ public class User {
         this.orders = orders;
     }
 
-    public List<AssignedTo> getCookAssignments() {
-        return cookAssignments;
+    public List<UserOrder> getCustomerOrders() {
+        return customerOrders;
     }
 
-    public void setCookAssignments(List<AssignedTo> cookAssignments) {
-        this.cookAssignments = cookAssignments;
+    public List<UserOrder> getCookOrders() {
+        return cookOrders;
     }
 
-    public List<AssignedTo> getCourierAssignments() {
-        return courierAssignments;
-    }
-
-    public void setCourierAssignments(List<AssignedTo> courierAssignments) {
-        this.courierAssignments = courierAssignments;
+    public List<UserOrder> getCourierOrders() {
+        return courierOrders;
     }
 
     // Soft delete metódy

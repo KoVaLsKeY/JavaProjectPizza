@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "status")
 public class OrderStatus {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -18,7 +17,7 @@ public class OrderStatus {
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false,
             columnDefinition = "ENUM('NEW', 'CONFIRMED', 'COOKING', 'READY', 'DELIVERING', 'DELIVERED', 'CANCELLED')")
-    private OrderStatusType type;
+    private OrderStatusType type = OrderStatusType.NEW;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", nullable = false)
