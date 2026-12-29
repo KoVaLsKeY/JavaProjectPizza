@@ -48,15 +48,12 @@ public class User {
     private LocalDateTime deletedAt;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "role", nullable = false, columnDefinition = "ENUM('user', 'courier', 'cook', 'admin')")
+    @Column(name = "role", nullable = false, columnDefinition = "ENUM('CUSTOMER', 'COURIER', 'COOK', 'MANAGER')")
     private UserRole role = UserRole.CUSTOMER;
 
     // Relácie
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Cart cart;
-
-    @OneToMany(mappedBy = "user_order", cascade = CascadeType.REMOVE)
-    private List<UserOrder> orders;
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Discount> discounts = new ArrayList<>();
@@ -64,10 +61,10 @@ public class User {
     @OneToMany(mappedBy = "customer")
     private List<UserOrder> customerOrders = new ArrayList<>();
 
-    @OneToMany(mappedBy = "cook")
+    @OneToMany(mappedBy = "assignedCook")
     private List<UserOrder> cookOrders = new ArrayList<>();
 
-    @OneToMany(mappedBy = "courier")
+    @OneToMany(mappedBy = "assignedCourier")
     private List<UserOrder> courierOrders = new ArrayList<>();
 
     public User() {
@@ -179,14 +176,6 @@ public class User {
 
     public void setDiscounts(List<Discount> discounts) {
         this.discounts = discounts;
-    }
-
-    public List<UserOrder> getOrders() {
-        return orders;
-    }
-
-    public void setOrders(List<UserOrder> orders) {
-        this.orders = orders;
     }
 
     public List<UserOrder> getCustomerOrders() {
