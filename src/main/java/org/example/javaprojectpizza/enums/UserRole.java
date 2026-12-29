@@ -3,7 +3,8 @@ package org.example.javaprojectpizza.enums;
 public enum UserRole {
     CUSTOMER("Zákazník"),
     COURIER("Kuriér"),
-    COOK("Kuchár");
+    COOK("Kuchár"),
+    MANAGER("Manažer");
 
     private final String label;
 
