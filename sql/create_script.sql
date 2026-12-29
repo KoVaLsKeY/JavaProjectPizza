@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`tag` (
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `pizzeria`.`pizza_has_tag` (
-  `pizza_id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `pizza_id` BIGINT(20) NOT NULL,
   `tag_id` BIGINT(20) NOT NULL,
   PRIMARY KEY (`pizza_id`, `tag_id`),
   INDEX `fk_Pizza_has_Tag_Tag1_idx` (`tag_id` ASC) VISIBLE,
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`ingredient` (
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `pizzeria`.`pizza_has_ingredient` (
-  `pizza_id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `pizza_id` BIGINT(20) NOT NULL,
   `ingredient_id` BIGINT(20) NOT NULL,
   PRIMARY KEY (`pizza_id`, `ingredient_id`),
   INDEX `fk_Pizza_has_ingredient_ingredient1_idx` (`ingredient_id` ASC) VISIBLE,
@@ -206,7 +206,7 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`order_item` (
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `pizzeria`.`order_item_has_ingredient` (
-  `order_item_id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `order_item_id` BIGINT(20) NOT NULL,
   `ingredient_id` BIGINT(20) NOT NULL,
   `name` VARCHAR(100) NOT NULL,
   `added` TINYINT NOT NULL,
@@ -238,7 +238,7 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`size` (
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `pizzeria`.`size_price` (
-  `pizza_id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `pizza_id` BIGINT(20) NOT NULL,
   `size_id` BIGINT(20) NOT NULL,
   `price` DECIMAL(10,2) NOT NULL,
   `created_at` DATETIME NOT NULL,
@@ -279,7 +279,7 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`cart_item` (
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `pizzeria`.`cart_item_has_ingredient` (
-  `cart_item_id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `cart_item_id` BIGINT(20) NOT NULL,
   `ingredient_id` BIGINT(20) NOT NULL,
   `added` TINYINT NOT NULL,
   PRIMARY KEY (`cart_item_id`, `ingredient_id`),
