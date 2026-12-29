@@ -47,11 +47,11 @@ public class PageController {
         int safePage = Math.max(page, 0);
         Pageable pageable = PageRequest.of(safePage, PAGE_SIZE, sortSpec);
 
-        Page<PizzaCardDto> pizzaPage = pizzaService.findMenuPage(search, sizeId, minPrice, maxPrice, pageable);
+        //Page<PizzaCardDto> pizzaPage = pizzaService.findMenuPage(search, sizeId, minPrice, maxPrice, pageable);
 
-        model.addAttribute("pizzas", pizzaPage.getContent());
-        model.addAttribute("pizzaPage", pizzaPage);
-        model.addAttribute("sizes", sizeService.findAllActive());
+        //model.addAttribute("pizzas", pizzaPage.getContent());
+        //model.addAttribute("pizzaPage", pizzaPage);
+        //model.addAttribute("sizes", sizeService.findAllActive());
         model.addAttribute("search", search);
         model.addAttribute("selectedSizeId", sizeId);
         model.addAttribute("minPrice", minPrice);
@@ -59,15 +59,5 @@ public class PageController {
         model.addAttribute("sort", sort);
 
         return "pages/index";
-    }
-
-    @GetMapping("/login")
-    public String login() {
-        return "pages/login";
-    }
-
-    @GetMapping("/register")
-    public String register() {
-        return "pages/register";
     }
 }

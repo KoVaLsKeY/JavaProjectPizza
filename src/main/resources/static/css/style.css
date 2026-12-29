@@ -771,3 +771,8 @@ footer {
         padding: 35px 16px;
     }
 }
+
+.field-error {
+    color: #c0392b;
+    font-size: 0.85rem;
+}
