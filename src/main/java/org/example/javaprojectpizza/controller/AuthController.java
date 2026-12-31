@@ -72,7 +72,12 @@ public class AuthController {
             @RequestParam String email,
             RedirectAttributes redirectAttributes
     ) {
-        passwordResetService.sendPasswordResetEmail(email);
+        try {
+            passwordResetService.sendPasswordResetEmail(email);
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("resetError", e.getMessage());
+            return "redirect:/auth/forgot-password";
+        }
 
         redirectAttributes.addFlashAttribute(
                 "successMessage",
@@ -111,7 +116,13 @@ public class AuthController {
             return "auth/reset-password";
         }
 
-        passwordResetService.resetPassword(form.getToken(), form.getPassword());
+        try {
+            passwordResetService.resetPassword(form.getToken(), form.getPassword());
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("token", form.getToken());
+            model.addAttribute("resetError", "Odkaz na obnovenie hesla je neplatný alebo vypršal.");
+            return "auth/reset-password";
+        }
 
         return "redirect:/auth/login";
     }
