@@ -17,6 +17,23 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`user` (
   UNIQUE INDEX `email_UNIQUE` (`email` ASC) VISIBLE)
 ENGINE = InnoDB;
 
+CREATE TABLE IF NOT EXISTS `pizzeria`.`auth_token` (
+  `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `type` ENUM("EMAIL_VERIFICATION", "PASSWORD_RESET") NOT NULL,
+  `token` VARCHAR(64) NOT NULL,
+  `revoked` TINYINT NOT NULL,
+  `user_id` BIGINT(20) NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `token_UNIQUE` (`token` ASC) VISIBLE,
+  INDEX `fk_password_reset_token_user1_idx` (`user_id` ASC) VISIBLE,
+  CONSTRAINT `fk_password_reset_token_user1`
+  FOREIGN KEY (`user_id`)
+  REFERENCES `pizzeria`.`user` (`id`)
+  ON DELETE NO ACTION
+  ON UPDATE NO ACTION)
+  ENGINE = InnoDB;
+
 CREATE TABLE IF NOT EXISTS `pizzeria`.`pizza` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
   `slug` VARCHAR(45) NOT NULL,
