@@ -9,7 +9,21 @@
                 <h1>Vitajte späť!</h1>
             </div>
 
-            <form class="auth-form">
+            <form
+                class="auth-form"
+                th:action="@{/auth/login}"
+                method="post"
+            >
+                <div class="auth-message auth-message-success" role="status" th:if="${logoutSuccess}">
+                    Odhlásenie prebehlo úspešne.
+                </div>
+                <div class="auth-message auth-message-success" role="status" th:if="${registerSuccess}">
+                    Účet bol vytvorený. Môžete sa prihlásiť.
+                </div>
+                <div class="auth-message auth-message-error" role="alert" th:if="${loginError}">
+                    Nesprávny email alebo heslo.
+                </div>
+
                 <div class="form-group">
                     <label for="email">E-mailová adresa</label>
                     <input
@@ -33,12 +47,7 @@
                 </div>
 
                 <div class="auth-options">
-                    <label class="remember-me">
-                        <input type="checkbox" name="remember" />
-                        Zapamätať si ma
-                    </label>
-
-                    <a href="#" class="auth-link">Zabudnuté heslo?</a>
+                    <a th:href="@{/auth/forgot-password}" class="auth-link">Zabudnuté heslo?</a>
                 </div>
 
                 <button type="submit" class="auth-submit">Prihlásiť sa</button>
@@ -48,7 +57,7 @@
 
             <div class="auth-bottom">
                 Nemáte ešte účet?
-                <a th:href="@{/register}" class="auth-link">Zaregistrujte sa</a>
+                <a th:href="@{/auth/register}" class="auth-link">Zaregistrujte sa</a>
             </div>
         </section>
     </div>
