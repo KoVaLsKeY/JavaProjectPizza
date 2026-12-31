@@ -1,0 +1,149 @@
+<main xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      layout:fragment="content">
+
+    <div class="breadcrumb">Domov / <span>Doručovanie</span></div>
+
+    <div class="page-heading">
+        <div>
+            <h1>Panel kuriéra</h1>
+            <p>Preberajte pripravené objednávky a po odovzdaní zákazníkovi ich označte ako doručené.</p>
+        </div>
+    </div>
+
+    <div class="auth-message auth-message-success staff-alert"
+         role="status"
+         th:if="${successMessage}"
+         th:text="${successMessage}"></div>
+
+    <div class="auth-message auth-message-error staff-alert"
+         role="alert"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}"></div>
+
+    <section class="staff-section">
+        <div class="staff-section-header">
+            <h2>Pripravené objednávky na prevzatie</h2>
+            <span class="count-pill" th:text="${#lists.size(readyOrders)}">0</span>
+        </div>
+
+        <div class="staff-empty" th:if="${#lists.isEmpty(readyOrders)}">
+            Momentálne nie sú žiadne pripravené objednávky na prevzatie.
+        </div>
+
+        <div class="order-cards-grid" th:unless="${#lists.isEmpty(readyOrders)}">
+            <article class="order-card" th:each="order : ${readyOrders}">
+                <div class="order-card-header">
+                    <div>
+                        <strong class="order-number" th:text="'Objednávka #' + ${order.id}">Objednávka #3</strong>
+                        <div class="order-date"
+                             th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">31.12.2026 14:00</div>
+                    </div>
+                    <span class="status-badge status-ready"
+                          th:text="${order.currentStatus.label}">Pripravená</span>
+                </div>
+
+                <div class="order-customer-meta">
+                    <div><strong>Zákazník:</strong> <span th:text="${order.customerName}">Martin Novák</span></div>
+                    <div><strong>Telefón:</strong> <span th:text="${order.customerPhone}">+421901111111</span></div>
+                    <div class="order-address"><strong>Adresa:</strong> <span th:text="${order.address}">Nitra</span></div>
+                    <div><strong>Suma:</strong>
+                        <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">9,90 €</span>
+                    </div>
+                </div>
+
+                <div class="order-items-box">
+                    <h4>Položky:</h4>
+                    <ul class="order-items-list">
+                        <li th:each="item : ${order.items}">
+                            <strong th:text="${item.name}">Diavola</strong>
+                            <span class="muted-text" th:text="'(' + ${item.size} + ')'">(Stredná)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <form th:action="@{/courier/orders/{id}/take(id=${order.id})}" method="post" class="order-card-footer">
+                    <button type="submit" class="staff-btn-primary full-width">Prevziať objednávku</button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <section class="staff-section">
+        <div class="staff-section-header">
+            <h2>Moje aktívne doručenia</h2>
+            <span class="count-pill" th:text="${#lists.size(activeDeliveries)}">0</span>
+        </div>
+
+        <div class="staff-empty" th:if="${#lists.isEmpty(activeDeliveries)}">
+            Momentálne nedoručujete žiadnu objednávku.
+        </div>
+
+        <div class="order-cards-grid" th:unless="${#lists.isEmpty(activeDeliveries)}">
+            <article class="order-card" th:each="order : ${activeDeliveries}">
+                <div class="order-card-header">
+                    <div>
+                        <strong class="order-number" th:text="'Objednávka #' + ${order.id}">Objednávka #2</strong>
+                        <div class="order-date"
+                             th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">31.12.2026 14:00</div>
+                    </div>
+                    <span class="status-badge status-delivering"
+                          th:text="${order.currentStatus.label}">Doručuje sa</span>
+                </div>
+
+                <div class="order-customer-meta">
+                    <div><strong>Zákazník:</strong> <span th:text="${order.customerName}">Lucia Kováčová</span></div>
+                    <div><strong>Telefón:</strong> <span th:text="${order.customerPhone}">+421902222222</span></div>
+                    <div class="order-address"><strong>Adresa:</strong> <span th:text="${order.address}">Nitra</span></div>
+                    <div><strong>Suma:</strong>
+                        <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">10,20 €</span>
+                    </div>
+                </div>
+
+                <div class="order-items-box">
+                    <h4>Položky:</h4>
+                    <ul class="order-items-list">
+                        <li th:each="item : ${order.items}">
+                            <strong th:text="${item.name}">Quattro Formaggi</strong>
+                            <span class="muted-text" th:text="'(' + ${item.size} + ')'">(Stredná)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <form th:action="@{/courier/orders/{id}/deliver(id=${order.id})}" method="post" class="order-card-footer">
+                    <button type="submit" class="staff-btn-success full-width">Označiť ako doručenú (Doručená)</button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <section class="staff-section" th:unless="${#lists.isEmpty(deliveredOrders)}">
+        <div class="staff-section-header">
+            <h2>Moje doručené objednávky</h2>
+            <span class="count-pill" th:text="${#lists.size(deliveredOrders)}">0</span>
+        </div>
+
+        <div class="order-cards-grid">
+            <article class="order-card order-card-muted" th:each="order : ${deliveredOrders}">
+                <div class="order-card-header">
+                    <div>
+                        <strong class="order-number" th:text="'Objednávka #' + ${order.id}">Objednávka #1</strong>
+                        <div class="order-date"
+                             th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">31.12.2026 14:00</div>
+                    </div>
+                    <span class="status-badge status-delivered"
+                          th:text="${order.currentStatus.label}">Doručená</span>
+                </div>
+
+                <div class="order-customer-meta">
+                    <div><strong>Zákazník:</strong> <span th:text="${order.customerName}">Martin Novák</span></div>
+                    <div><strong>Adresa:</strong> <span th:text="${order.address}">Nitra</span></div>
+                    <div><strong>Suma:</strong>
+                        <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">15,40 €</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>

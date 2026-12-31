@@ -1,0 +1,81 @@
+<main xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      layout:fragment="content">
+
+    <div class="breadcrumb">Domov / Manažér / <span>Používatelia a roly</span></div>
+
+    <div class="page-heading staff-heading">
+        <div>
+            <h1>Používatelia a roly</h1>
+            <p>Priraďujte používateľom roly Zákazník, Kuchár alebo Kuriér. Manažer je iba jeden.</p>
+        </div>
+    </div>
+
+    <div class="staff-tabs">
+        <a th:href="@{/manager/pizzas}"
+           class="staff-tab"
+           th:classappend="${activeTab == 'pizzas'} ? ' active'">Pizze a recepty</a>
+        <a th:href="@{/manager/users}"
+           class="staff-tab"
+           th:classappend="${activeTab == 'users'} ? ' active'">Používatelia a roly</a>
+    </div>
+
+    <div class="auth-message auth-message-success staff-alert"
+         role="status"
+         th:if="${successMessage}"
+         th:text="${successMessage}"></div>
+
+    <div class="auth-message auth-message-error staff-alert"
+         role="alert"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}"></div>
+
+    <section class="staff-table-card">
+        <div class="table-responsive">
+            <table class="staff-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Meno</th>
+                    <th>E-mail</th>
+                    <th>Telefón</th>
+                    <th>Aktuálna rola</th>
+                    <th>Zmena roly</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="'#' + ${user.id}">#1</td>
+                    <td><strong th:text="${user.fullName}">Martin Novák</strong></td>
+                    <td th:text="${user.email}">martin@pizzeria.sk</td>
+                    <td th:text="${user.phoneNumber}">+421901111111</td>
+                    <td>
+                        <span class="role-badge"
+                              th:classappend="' role-' + ${#strings.toLowerCase(user.role.name())}"
+                              th:text="${user.role.label}">Zákazník</span>
+                    </td>
+                    <td>
+                        <span class="muted-text" th:if="${user.manager}">
+                            Hlavný manažér (nemenná rola)
+                        </span>
+
+                        <form th:unless="${user.manager}"
+                              th:action="@{/manager/users/{id}/role(id=${user.id})}"
+                              method="post"
+                              class="inline-role-form">
+                            <select name="role" class="sort-select">
+                                <option th:each="roleOpt : ${assignableRoles}"
+                                        th:value="${roleOpt.name()}"
+                                        th:text="${roleOpt.label}"
+                                        th:selected="${roleOpt == user.role}">Zákazník</option>
+                            </select>
+                            <button type="submit" class="staff-btn-primary staff-btn-sm">Uložiť</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
