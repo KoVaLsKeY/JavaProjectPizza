@@ -20,6 +20,9 @@ body {
     font-family: "DM Sans", sans-serif;
     background: var(--background);
     color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 a {
@@ -114,9 +117,11 @@ nav a.active {
 /* MAIN */
 
 main {
+    width: 100%;
     max-width: 1240px;
-    margin: auto;
+    margin: 0 auto;
     padding: 42px 24px 70px;
+    flex: 1;
 }
 
 .breadcrumb {
@@ -429,6 +434,7 @@ main {
 footer {
     background: #282520;
     color: white;
+    margin-top: auto;
 }
 
 .footer-container {
