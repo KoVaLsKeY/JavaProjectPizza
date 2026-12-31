@@ -44,4 +44,28 @@ public class OrderItemIngredient {
         this.added = added;
         this.price = price;
     }
+
+    public OrderItemIngredientId getId() {
+        return id;
+    }
+
+    public OrderItem getOrderItem() {
+        return orderItem;
+    }
+
+    public Ingredient getIngredient() {
+        return ingredient;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Boolean getAdded() {
+        return added;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
 }

@@ -30,10 +30,13 @@ public class PasswordResetService {
     }
 
     public void sendPasswordResetEmail(String email) {
-        User user = userRepository.findByEmail(email).orElse(null);
+        String normalizedEmail = email == null ? "" : email.trim();
+        User user = userRepository.findByEmail(normalizedEmail).orElse(null);
 
         if (user == null) {
-            return;
+            throw new IllegalArgumentException(
+                    "Účet s týmto e-mailom neexistuje. Zadajte prosím e-mail, pre ktorý chcete obnoviť heslo."
+            );
         }
 
         String baseUrl = ServletUriComponentsBuilder
@@ -45,7 +48,7 @@ public class PasswordResetService {
                 authTokenService.generatePasswordResetToken(user);
 
         emailService.sendResetEmail(
-                email,
+                normalizedEmail,
                 baseUrl + "/auth/reset-password?token=" + generated.rawToken()
         );
     }

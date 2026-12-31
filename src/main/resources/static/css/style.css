@@ -20,6 +20,9 @@ body {
     font-family: "DM Sans", sans-serif;
     background: var(--background);
     color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 a {
@@ -114,9 +117,11 @@ nav a.active {
 /* MAIN */
 
 main {
+    width: 100%;
     max-width: 1240px;
-    margin: auto;
+    margin: 0 auto;
     padding: 42px 24px 70px;
+    flex: 1;
 }
 
 .breadcrumb {
@@ -429,6 +434,7 @@ main {
 footer {
     background: #282520;
     color: white;
+    margin-top: auto;
 }
 
 .footer-container {
@@ -780,4 +786,608 @@ footer {
     color: #a93625;
     font-size: 12px;
     line-height: 1.45;
+}
+
+/* STAFF DASHBOARDS (MANAGER / COOK / COURIER) */
+
+.staff-heading {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.staff-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.staff-tab {
+    padding: 10px 18px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    color: #625e56;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.staff-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.staff-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.staff-alert {
+    margin-bottom: 22px;
+}
+
+.staff-empty {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 30px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.staff-btn-primary,
+.staff-btn-secondary,
+.staff-btn-success,
+.staff-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.staff-btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.staff-btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.staff-btn-secondary {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.staff-btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.staff-btn-success {
+    background: var(--green);
+    color: white;
+}
+
+.staff-btn-success:hover {
+    background: #42643f;
+}
+
+.staff-btn-danger {
+    background: #fff4f1;
+    border-color: #edc9c1;
+    color: #a93625;
+}
+
+.staff-btn-danger:hover {
+    background: #fbe3dc;
+}
+
+.staff-btn-sm {
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.muted-text {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MANAGER PIZZA LIST */
+
+.manager-pizza-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.manager-pizza-card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.manager-pizza-card.is-deleted {
+    opacity: 0.72;
+}
+
+.manager-pizza-thumb {
+    background: #eee8df;
+    min-height: 160px;
+}
+
+.manager-pizza-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.manager-pizza-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.manager-pizza-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.manager-pizza-top > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.manager-pizza-top h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+}
+
+.manager-pizza-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.manager-pizza-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.manager-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip,
+.price-chip {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f5f2eb;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: #4f4b44;
+}
+
+/* MANAGER FORM */
+
+.staff-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.staff-form-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+}
+
+.staff-form-card textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(189, 73, 50, 0.08);
+}
+
+.staff-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.checkbox-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fcfbf8;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.checkbox-card input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+}
+
+.checkbox-card strong {
+    display: block;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.checkbox-card small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.checkbox-inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fcfbf8;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.checkbox-pill input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+}
+
+.size-price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.size-price-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.size-price-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #625e56;
+}
+
+.staff-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* MANAGER USERS TABLE */
+
+.staff-table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.staff-table th,
+.staff-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.staff-table th {
+    background: #f8f5ef;
+    font-size: 12px;
+    font-weight: 700;
+    color: #625e56;
+}
+
+.staff-table tr:last-child td {
+    border-bottom: none;
+}
+
+.inline-role-form,
+.inline-status-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-status-form .sort-select {
+    flex: 1;
+}
+
+/* ROLE & STATUS BADGES */
+
+.role-badge,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-manager {
+    background: #fbe9e4;
+    color: var(--primary);
+}
+
+.role-cook {
+    background: #fff3dc;
+    color: #9b6409;
+}
+
+.role-courier {
+    background: #e7f1fb;
+    color: #205c94;
+}
+
+.role-customer {
+    background: #f3f0e9;
+    color: #625e56;
+}
+
+.status-new {
+    background: #fff3dc;
+    color: #9b6409;
+}
+
+.status-confirmed,
+.status-cooking {
+    background: #fbe9e4;
+    color: var(--primary);
+}
+
+.status-ready {
+    background: #eaf2e6;
+    color: var(--green);
+}
+
+.status-delivering {
+    background: #e7f1fb;
+    color: #205c94;
+}
+
+.status-delivered {
+    background: #eaf2e6;
+    color: var(--green);
+}
+
+.status-cancelled {
+    background: #f3f0e9;
+    color: #726c61;
+}
+
+/* COOK & COURIER ORDER CARDS */
+
+.staff-section {
+    margin-bottom: 36px;
+}
+
+.staff-section:last-child {
+    margin-bottom: 0;
+}
+
+.staff-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.staff-section-header h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+}
+
+.count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #f3f0e9;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.order-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.order-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.order-card-muted {
+    opacity: 0.85;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.order-number {
+    font-size: 16px;
+}
+
+.order-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.order-customer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    color: #4f4b44;
+}
+
+.order-address {
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #faf8f3;
+    border: 1px solid var(--border);
+}
+
+.order-items-box h4 {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.order-items-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.order-item-mods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.mod-added,
+.mod-removed {
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mod-added {
+    background: #eaf2e6;
+    color: var(--green);
+}
+
+.mod-removed {
+    background: #fbe9e4;
+    color: #c04a31;
+}
+
+.order-card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1000px) {
+    .order-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .manager-pizza-card {
+        grid-template-columns: 1fr;
+    }
+
+    .manager-pizza-thumb {
+        height: 160px;
+    }
+
+    .staff-form-grid,
+    .order-cards-grid {
+        grid-template-columns: 1fr;
+    }
 }

@@ -15,6 +15,9 @@
             <a th:href="@{/}">Pizza</a>
             <a href="#">Produkty</a>
             <a href="#">O nás</a>
+            <a sec:authorize="hasRole('MANAGER')" th:href="@{/manager/pizzas}">Manažér</a>
+            <a sec:authorize="hasRole('COOK')" th:href="@{/cook}">Kuchyňa</a>
+            <a sec:authorize="hasRole('COURIER')" th:href="@{/courier}">Doručovanie</a>
         </nav>
 
         <div class="header-actions">

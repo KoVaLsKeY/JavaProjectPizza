@@ -47,4 +47,8 @@ public class UserPrincipal implements UserDetails {
     public String getEmail() {
         return email;
     }
+
+    public UserRole getRole() {
+        return role;
+    }
 }

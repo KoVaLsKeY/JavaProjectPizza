@@ -1,0 +1,128 @@
+<main xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      layout:fragment="content">
+
+    <div class="breadcrumb">
+        Domov / <a th:href="@{/manager/pizzas}">Manažér</a> /
+        <span th:text="${isEdit} ? 'Upraviť pizzu' : 'Nová pizza'">Nová pizza</span>
+    </div>
+
+    <div class="page-heading staff-heading">
+        <div>
+            <h1 th:text="${isEdit} ? 'Upraviť pizzu a recept' : 'Vytvoriť novú pizzu'">Vytvoriť novú pizzu</h1>
+            <p>Nastavte názov, popis, ingrediencie v recepte, štítky a ceny podľa veľkosti.</p>
+        </div>
+        <a th:href="@{/manager/pizzas}" class="staff-btn-secondary">← Späť na zoznam</a>
+    </div>
+
+    <div class="staff-tabs">
+        <a th:href="@{/manager/pizzas}" class="staff-tab active">Pizze a recepty</a>
+        <a th:href="@{/manager/users}" class="staff-tab">Používatelia a roly</a>
+    </div>
+
+    <section class="staff-form-card">
+        <div class="auth-message auth-message-error staff-alert"
+             role="alert"
+             th:if="${formError}"
+             th:text="${formError}"></div>
+
+        <form class="auth-form"
+              th:action="${isEdit} ? @{/manager/pizzas/{id}(id=${pizzaForm.id})} : @{/manager/pizzas}"
+              th:object="${pizzaForm}"
+              method="post">
+
+            <div class="staff-form-grid">
+                <div class="form-group">
+                    <label for="name">Názov pizze *</label>
+                    <input type="text"
+                           id="name"
+                           th:field="*{name}"
+                           placeholder="napr. Margherita"
+                           maxlength="100"
+                           required />
+                    <div class="field-error"
+                         th:if="${#fields.hasErrors('name')}"
+                         th:errors="*{name}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageUrl">URL obrázka (voliteľné)</label>
+                    <input type="url"
+                           id="imageUrl"
+                           th:field="*{imageUrl}"
+                           placeholder="https://images.unsplash.com/..."
+                           maxlength="255" />
+                    <div class="field-error"
+                         th:if="${#fields.hasErrors('imageUrl')}"
+                         th:errors="*{imageUrl}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Popis / krátky recept *</label>
+                <textarea id="description"
+                          th:field="*{description}"
+                          rows="3"
+                          maxlength="255"
+                          placeholder="Paradajkový základ, mozzarella, čerstvá bazalka..."
+                          required></textarea>
+                <div class="field-error"
+                     th:if="${#fields.hasErrors('description')}"
+                     th:errors="*{description}"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Ingrediencie v recepte</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-card" th:each="ingredient : ${ingredients}">
+                        <input type="checkbox"
+                               th:field="*{ingredientIds}"
+                               th:value="${ingredient.id}" />
+                        <span>
+                            <strong th:text="${ingredient.name}">Mozzarella</strong>
+                            <small th:if="${ingredient.description != null}"
+                                   th:text="${ingredient.description}">Popis</small>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" th:unless="${#lists.isEmpty(tags)}">
+                <label>Štítky</label>
+                <div class="checkbox-inline-list">
+                    <label class="checkbox-pill" th:each="tag : ${tags}">
+                        <input type="checkbox"
+                               th:field="*{tagIds}"
+                               th:value="${tag.id}" />
+                        <span th:text="${tag.name}">Klasická</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Ceny podľa veľkosti (€) *</label>
+                <div class="size-price-grid">
+                    <div class="size-price-field" th:each="size : ${sizes}">
+                        <label th:for="'size_' + ${size.id}"
+                               th:text="${size.name} + ' (' + ${size.diameterCm} + ' cm)'">Stredná (32 cm)</label>
+                        <input type="number"
+                               step="0.01"
+                               min="0.01"
+                               th:id="'size_' + ${size.id}"
+                               th:name="|pricesBySizeId[${size.id}]|"
+                               th:value="${pizzaForm.pricesBySizeId[size.id]}"
+                               placeholder="napr. 8.90" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="staff-form-actions">
+                <button type="submit"
+                        class="staff-btn-primary"
+                        th:text="${isEdit} ? 'Uložiť zmeny' : 'Vytvoriť pizzu'">Uložiť</button>
+                <a th:href="@{/manager/pizzas}" class="staff-btn-secondary">Zrušiť</a>
+            </div>
+        </form>
+    </section>
+</main>

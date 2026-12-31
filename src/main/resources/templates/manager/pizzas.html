@@ -1,0 +1,107 @@
+<main xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      layout:fragment="content">
+
+    <div class="breadcrumb">Domov / <span>Manažér</span></div>
+
+    <div class="page-heading staff-heading">
+        <div>
+            <h1>Panel manažéra</h1>
+            <p>Správa receptov, ponuky pízz a rolí používateľov.</p>
+        </div>
+        <a th:href="@{/manager/pizzas/new}" class="staff-btn-primary">+ Nová pizza</a>
+    </div>
+
+    <div class="staff-tabs">
+        <a th:href="@{/manager/pizzas}"
+           class="staff-tab"
+           th:classappend="${activeTab == 'pizzas'} ? ' active'">Pizze a recepty</a>
+        <a th:href="@{/manager/users}"
+           class="staff-tab"
+           th:classappend="${activeTab == 'users'} ? ' active'">Používatelia a roly</a>
+    </div>
+
+    <div class="auth-message auth-message-success staff-alert"
+         role="status"
+         th:if="${successMessage}"
+         th:text="${successMessage}"></div>
+
+    <div class="auth-message auth-message-error staff-alert"
+         role="alert"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}"></div>
+
+    <div class="staff-empty" th:if="${#lists.isEmpty(pizzas)}">
+        Zatiaľ nie sú v databáze žiadne pizze. Vytvorte prvú pizzu pomocou tlačidla vyššie.
+    </div>
+
+    <div class="manager-pizza-list" th:unless="${#lists.isEmpty(pizzas)}">
+        <article class="manager-pizza-card"
+                 th:each="pizza : ${pizzas}"
+                 th:classappend="${pizza.deleted} ? ' is-deleted'">
+            <div class="manager-pizza-thumb">
+                <img th:src="${pizza.imageUrl != null and !#strings.isEmpty(pizza.imageUrl) ? pizza.imageUrl : '/images/logo.webp'}"
+                     th:alt="${pizza.name}" />
+            </div>
+
+            <div class="manager-pizza-body">
+                <div class="manager-pizza-top">
+                    <div>
+                        <h2 th:text="${pizza.name}">Margherita</h2>
+                        <span class="status-badge"
+                              th:classappend="${pizza.deleted} ? ' status-cancelled' : ' status-ready'"
+                              th:text="${pizza.deleted} ? 'Skrytá' : 'Aktívna'">Aktívna</span>
+                    </div>
+
+                    <div class="manager-pizza-actions">
+                        <a th:href="@{/manager/pizzas/{id}/edit(id=${pizza.id})}"
+                           class="staff-btn-secondary">Upraviť recept</a>
+
+                        <form th:if="${!pizza.deleted}"
+                              th:action="@{/manager/pizzas/{id}/delete(id=${pizza.id})}"
+                              method="post">
+                            <button type="submit" class="staff-btn-danger">Skryť</button>
+                        </form>
+
+                        <form th:if="${pizza.deleted}"
+                              th:action="@{/manager/pizzas/{id}/restore(id=${pizza.id})}"
+                              method="post">
+                            <button type="submit" class="staff-btn-success">Obnoviť</button>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="manager-pizza-desc" th:text="${pizza.description}">Popis pizze</p>
+
+                <div class="manager-meta-row">
+                    <strong>Recept (ingrediencie):</strong>
+                    <span class="muted-text" th:if="${#lists.isEmpty(pizza.ingredientNames)}">Žiadne ingrediencie</span>
+                    <div class="chip-list" th:unless="${#lists.isEmpty(pizza.ingredientNames)}">
+                        <span class="chip" th:each="ing : ${pizza.ingredientNames}" th:text="${ing}">Mozzarella</span>
+                    </div>
+                </div>
+
+                <div class="manager-meta-row" th:unless="${#lists.isEmpty(pizza.tagNames)}">
+                    <strong>Štítky:</strong>
+                    <div class="chip-list">
+                        <span class="tag"
+                              th:each="tag : ${pizza.tagNames}"
+                              th:classappend="${tag == 'Vegetariánska'} ? ' vegetarian' : (${tag == 'Pikantná'} ? ' spicy' : '')"
+                              th:text="${tag}">Klasická</span>
+                    </div>
+                </div>
+
+                <div class="manager-meta-row">
+                    <strong>Ceny podľa veľkosti:</strong>
+                    <div class="chip-list">
+                        <span class="price-chip" th:each="sp : ${pizza.sizePrices}">
+                            <span th:text="${sp.sizeName} + ' (' + ${sp.diameterCm} + ' cm)'">Stredná (32 cm)</span>:
+                            <strong th:text="${#numbers.formatDecimal(sp.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">7,90 €</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
