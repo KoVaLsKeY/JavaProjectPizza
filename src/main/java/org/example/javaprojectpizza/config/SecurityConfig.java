@@ -23,8 +23,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/auth/login",
-                                "/auth/register",
+                                "/auth/**",
                                 "/error",
                                 "/css/**",
                                 "/images/**"
@@ -44,7 +43,12 @@ public class SecurityConfig {
                         .permitAll()
                 )
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/auth/login?logout")
+                    .logoutUrl("/auth/logout")
+                    .logoutSuccessHandler((request, response, authentication) -> {
+                        addFlashAttribute(request, response, "logoutSuccess");
+                        response.sendRedirect("/auth/login");
+                    })
+                    .permitAll()
                 );
 
         return http.build();
