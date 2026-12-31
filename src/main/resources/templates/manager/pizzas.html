@@ -52,6 +52,7 @@
                         <span class="status-badge"
                               th:classappend="${pizza.deleted} ? ' status-cancelled' : ' status-ready'"
                               th:text="${pizza.deleted} ? 'Skrytá' : 'Aktívna'">Aktívna</span>
+                        <span class="muted-text" th:text="'slug: ' + ${pizza.slug}">slug: margherita</span>
                     </div>
 
                     <div class="manager-pizza-actions">
