@@ -28,6 +28,9 @@ public class SecurityConfig {
                                 "/css/**",
                                 "/images/**"
                         ).permitAll()
+                        .requestMatchers("/manager/**").hasRole("MANAGER")
+                        .requestMatchers("/cook/**").hasRole("COOK")
+                        .requestMatchers("/courier/**").hasRole("COURIER")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -35,7 +38,24 @@ public class SecurityConfig {
                         .loginProcessingUrl("/auth/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/", true)
+                        .successHandler((request, response, authentication) -> {
+                            boolean isManager = authentication.getAuthorities().stream()
+                                    .anyMatch(a -> "ROLE_MANAGER".equals(a.getAuthority()));
+                            boolean isCook = authentication.getAuthorities().stream()
+                                    .anyMatch(a -> "ROLE_COOK".equals(a.getAuthority()));
+                            boolean isCourier = authentication.getAuthorities().stream()
+                                    .anyMatch(a -> "ROLE_COURIER".equals(a.getAuthority()));
+
+                            if (isManager) {
+                                response.sendRedirect("/manager/pizzas");
+                            } else if (isCook) {
+                                response.sendRedirect("/cook");
+                            } else if (isCourier) {
+                                response.sendRedirect("/courier");
+                            } else {
+                                response.sendRedirect("/");
+                            }
+                        })
                         .failureHandler((request, response, exception) -> {
                             addFlashAttribute(request, response, "loginError");
                             response.sendRedirect("/auth/login");
