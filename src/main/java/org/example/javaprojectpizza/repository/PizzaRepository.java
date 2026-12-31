@@ -16,4 +16,6 @@ public interface PizzaRepository extends JpaRepository<Pizza, Long> {
     Optional<Pizza> findWithDetailsById(Long id);
 
     boolean existsBySlug(String slug);
+
+    boolean existsBySlugAndIdNot(String slug, Long id);
 }

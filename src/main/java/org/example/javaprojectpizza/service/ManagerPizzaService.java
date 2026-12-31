@@ -139,7 +139,7 @@ public class ManagerPizzaService {
         pizza.setName(form.getName().trim());
         pizza.setDescription(form.getDescription().trim());
         pizza.setImageUrl(normalizeImageUrl(form.getImageUrl()));
-        pizza.setSlug(generateUniqueSlug(form.getName()));
+        pizza.setSlug(generateUniqueSlug(form.getName(), null));
 
         applyIngredientsAndTags(pizza, form);
         Pizza saved = pizzaRepository.saveAndFlush(pizza);
@@ -153,7 +153,9 @@ public class ManagerPizzaService {
         Pizza pizza = pizzaRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Pizza s ID " + id + " nebola nájdená."));
 
-        pizza.setName(form.getName().trim());
+        String trimmedName = form.getName().trim();
+        pizza.setName(trimmedName);
+        pizza.setSlug(generateUniqueSlug(trimmedName, pizza.getId()));
         pizza.setDescription(form.getDescription().trim());
         pizza.setImageUrl(normalizeImageUrl(form.getImageUrl()));
 
@@ -246,10 +248,22 @@ public class ManagerPizzaService {
         return imageUrl.trim();
     }
 
-    private String generateUniqueSlug(String name) {
-        String normalized = Normalizer.normalize(name.trim().toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
-                .replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
-                .replaceAll("[^a-z0-9]+", "-")
+    private String generateUniqueSlug(String name, Long excludePizzaId) {
+        String lower = name.trim().toLowerCase(Locale.ROOT);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < lower.length(); i++) {
+            char ch = lower.charAt(i);
+            if (Character.UnicodeBlock.of(ch) == Character.UnicodeBlock.CYRILLIC) {
+                sb.append(ch);
+            } else {
+                String decomposed = Normalizer.normalize(String.valueOf(ch), Normalizer.Form.NFD)
+                        .replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
+                sb.append(decomposed);
+            }
+        }
+
+        String normalized = sb.toString()
+                .replaceAll("[^\\p{L}0-9]+", "-")
                 .replaceAll("^-|-$", "");
         if (normalized.isEmpty()) {
             normalized = "pizza";
@@ -259,9 +273,16 @@ public class ManagerPizzaService {
         }
         String candidate = normalized;
         int suffix = 2;
-        while (pizzaRepository.existsBySlug(candidate)) {
+        while (slugExists(candidate, excludePizzaId)) {
             candidate = normalized + "-" + suffix++;
         }
         return candidate;
+    }
+
+    private boolean slugExists(String slug, Long excludePizzaId) {
+        if (excludePizzaId == null) {
+            return pizzaRepository.existsBySlug(slug);
+        }
+        return pizzaRepository.existsBySlugAndIdNot(slug, excludePizzaId);
     }
 }
