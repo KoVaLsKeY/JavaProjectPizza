@@ -5,10 +5,22 @@
 >
     <div class="breadcrumb">Domov / <span>Pizza</span></div>
 
-    <div class="page-heading">
+    <div class="page-heading menu-heading">
         <div>
             <h1>Naša pizza</h1>
             <p>Vyberte si svoju obľúbenú pizzu z našej ponuky.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+            <select class="sort-select" name="sort" form="menu-filters"
+                    aria-label="Zoradiť" onchange="this.form.submit()">
+                <option value="default" th:selected="${sort == 'default'}">Predvolené</option>
+                <option value="price_asc" th:selected="${sort == 'price_asc'}">Najlacnejšie</option>
+                <option value="price_desc" th:selected="${sort == 'price_desc'}">Najdrahšie</option>
+                <option value="newest" th:selected="${sort == 'newest'}">Najnovšie</option>
+                <option value="name_asc" th:selected="${sort == 'name_asc'}">Názov A – Z</option>
+                <option value="name_desc" th:selected="${sort == 'name_desc'}">Názov Z – A</option>
+            </select>
         </div>
     </div>
 
@@ -16,83 +28,93 @@
         <!-- FILTERS -->
 
         <aside class="filters">
-            <div class="filter-heading">
-                <h2>Filtre</h2>
-                <a href="#" class="clear-filters">Vymazať</a>
-            </div>
-
-            <div class="filter-group">
-                <h3>Cena (€)</h3>
-
-                <div class="price-inputs">
-                    <input type="number" placeholder="Od" />
-                    <span>-</span>
-                    <input type="number" placeholder="Do" />
-                </div>
-            </div>
-
-            <div class="filter-group">
-                <h3>Štítky</h3>
-
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Bestseller</label>
+            <form id="menu-filters" th:action="@{/}" method="get">
+                <div class="filter-heading">
+                    <h2>Filtre</h2>
+                    <a th:href="@{/}" class="clear-filters">Vymazať</a>
                 </div>
 
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Novinka</label>
+                <div class="filter-group">
+                    <h3><label for="search">Hľadať</label></h3>
+                    <div class="price-inputs">
+                        <input type="search" id="search" name="search"
+                               th:value="${search}" placeholder="Názov alebo ingrediencia" />
+                    </div>
                 </div>
 
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Bez mäsa</label>
+                <div class="filter-group">
+                    <h3>Cena (€)</h3>
+
+                    <div class="price-inputs">
+                        <input type="number" name="minPrice" min="0" step="0.01"
+                               th:value="${minPrice}" placeholder="Od" aria-label="Cena od" />
+                        <span>-</span>
+                        <input type="number" name="maxPrice" min="0" step="0.01"
+                               th:value="${maxPrice}" placeholder="Do" aria-label="Cena do" />
+                    </div>
                 </div>
 
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Pikantná</label>
-                </div>
-            </div>
+                <div class="filter-group" th:unless="${#lists.isEmpty(tags)}">
+                    <h3>Štítky</h3>
 
-            <div class="filter-group">
-                <h3>Veľkosť</h3>
-
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Malá (25 cm)</label>
-                </div>
-
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Stredná (32 cm)</label>
+                    <div class="filter-option" th:each="tag : ${tags}">
+                        <label>
+                            <input type="checkbox" name="tagIds"
+                                   th:value="${tag.id}"
+                                   th:checked="${#lists.contains(selectedTagIds, tag.id)}" />
+                            <span th:text="${tag.name}">Bestseller</span>
+                        </label>
+                    </div>
                 </div>
 
-                <div class="filter-option">
-                    <label><input type="checkbox" /> Veľká (40 cm)</label>
+                <div class="filter-group">
+                    <h3>Veľkosť</h3>
+
+                    <div class="filter-option">
+                        <label>
+                            <input type="radio" name="sizeId" value=""
+                                   th:checked="${selectedSizeId == null}" />
+                            <span>Všetky</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-option" th:each="size : ${sizes}">
+                        <label>
+                            <input type="radio" name="sizeId"
+                                   th:value="${size.id}"
+                                   th:checked="${selectedSizeId == size.id}" />
+                            <span th:text="${size.name} + ' (' + ${size.diameterCm} + ' cm)'">Malá (25 cm)</span>
+                        </label>
+                    </div>
                 </div>
-            </div>
+
+                <button type="submit" class="staff-btn-primary full-width">Použiť filtre</button>
+            </form>
         </aside>
 
         <!-- PIZZA CATALOG -->
 
         <section class="catalog">
-            <div class="catalog-toolbar">
-                <select class="sort-select">
-                    <option>Najlacnejšie</option>
-                    <option>Najdrahšie</option>
-                    <option>Najnovšie</option>
-                </select>
+            <div class="staff-empty" th:if="${#lists.isEmpty(pizzas)}">
+                Zadaným filtrom nezodpovedá žiadna pizza.
             </div>
 
-            <div class="pizza-grid">
+            <div class="pizza-grid" th:unless="${#lists.isEmpty(pizzas)}">
                 <article class="pizza-card" th:each="pizza : ${pizzas}">
-                    <div class="pizza-image">
+                    <a class="pizza-image" th:href="@{/pizza/{slug}(slug=${pizza.slug})}">
                         <img
                                 th:src="${pizza.imageUrl != null ? pizza.imageUrl : '/images/logo.webp'}"
                                 th:alt="${pizza.name}"
                         />
-                    </div>
+                    </a>
 
                     <div class="pizza-content">
                         <div class="pizza-title-row">
-                            <h2 class="pizza-title" th:text="${pizza.name}">Margherita</h2>
+                            <h2 class="pizza-title">
+                                <a th:href="@{/pizza/{slug}(slug=${pizza.slug})}" th:text="${pizza.name}">Margherita</a>
+                            </h2>
                             <span class="pizza-price"
-                                  th:text="${#numbers.formatDecimal(pizza.defaultPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">7,90 €</span>
+                                  th:text="(${selectedSizeId == null} ? 'od ' : '') + ${#numbers.formatDecimal(pizza.defaultPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">od 7,90 €</span>
                         </div>
 
                         <p class="pizza-description" th:text="${pizza.description}">
@@ -116,12 +138,19 @@
 
             <!-- PAGINATION -->
 
-            <div class="pagination">
-                <a href="#" class="page-number">‹</a>
-                <a href="#" class="page-number active">1</a>
-                <a href="#" class="page-number">2</a>
-                <a href="#" class="page-number">3</a>
-                <a href="#" class="page-number">›</a>
+            <!-- The buttons submit the filter form, so the filters stay applied -->
+            <div class="pagination" th:if="${pizzaPage.totalPages > 1}">
+                <button type="submit" form="menu-filters" name="page" class="page-number" aria-label="Predchádzajúca strana"
+                        th:value="${pizzaPage.number - 1}"
+                        th:disabled="${pizzaPage.number == 0}">‹</button>
+                <button type="submit" form="menu-filters" name="page" class="page-number"
+                        th:each="i : ${#numbers.sequence(0, pizzaPage.totalPages - 1)}"
+                        th:value="${i}"
+                        th:classappend="${i == pizzaPage.number} ? ' active' : ''"
+                        th:text="${i + 1}">1</button>
+                <button type="submit" form="menu-filters" name="page" class="page-number" aria-label="Nasledujúca strana"
+                        th:value="${pizzaPage.number + 1}"
+                        th:disabled="${pizzaPage.number == pizzaPage.totalPages - 1}">›</button>
             </div>
         </section>
     </div>

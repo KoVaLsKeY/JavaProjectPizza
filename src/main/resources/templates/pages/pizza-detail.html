@@ -1,0 +1,69 @@
+<main xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      layout:fragment="content"
+>
+    <div class="breadcrumb">
+        Domov / <a th:href="@{/}">Pizza</a> / <span th:text="${pizza.name}">Margherita</span>
+    </div>
+
+    <article class="pizza-detail">
+        <div class="pizza-detail-image">
+            <img
+                    th:src="${pizza.imageUrl != null ? pizza.imageUrl : '/images/logo.webp'}"
+                    th:alt="${pizza.name}"
+            />
+        </div>
+
+        <div class="pizza-detail-info">
+            <h1 th:text="${pizza.name}">Margherita</h1>
+
+            <div class="pizza-tags" th:unless="${#lists.isEmpty(pizza.tags)}">
+                <span class="tag"
+                      th:each="tag : ${pizza.tags}"
+                      th:classappend="${tag == 'Vegetariánska'} ? ' vegetarian' : (${tag == 'Pikantná'} ? ' spicy' : '')"
+                      th:text="${tag}">Klasická</span>
+            </div>
+
+            <p class="pizza-detail-description" th:text="${pizza.description}">
+                Paradajkový základ, syr, oregano.
+            </p>
+
+            <section th:unless="${#lists.isEmpty(pizza.sizePrices)}">
+                <h2>Veľkosti a ceny</h2>
+
+                <div class="detail-sizes">
+                    <label class="detail-size" th:each="sp, stat : ${pizza.sizePrices}">
+                        <input type="radio" name="sizeId"
+                               th:value="${sp.sizeId}"
+                               th:checked="${stat.first}" />
+                        <span th:text="${sp.sizeName}">Stredná</span>
+                        <small th:text="${sp.diameterCm} + ' cm'">32 cm</small>
+                        <strong th:text="${#numbers.formatDecimal(sp.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' €'">7,90 €</strong>
+                    </label>
+                </div>
+
+                <!-- TODO: submit sizeId to the cart when the cart is implemented -->
+                <button type="button" class="staff-btn-primary full-width detail-cart-btn">Pridať do košíka</button>
+            </section>
+
+            <section th:unless="${#lists.isEmpty(pizza.ingredients)}">
+                <h2>Zloženie</h2>
+                <ul class="detail-ingredients">
+                    <li th:each="ingredient : ${pizza.ingredients}">
+                        <img th:if="${ingredient.imageUrl != null}"
+                             th:src="${ingredient.imageUrl}"
+                             alt="" />
+                        <div>
+                            <strong th:text="${ingredient.name}">Mozzarella</strong>
+                            <small th:if="${ingredient.description != null}"
+                                   th:text="${ingredient.description}">Čerstvá talianska mozzarella</small>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <a th:href="@{/}" class="staff-btn-secondary">← Späť na ponuku</a>
+        </div>
+    </article>
+</main>
