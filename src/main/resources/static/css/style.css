@@ -678,6 +678,20 @@ footer {
     box-shadow: 0 0 0 3px rgba(189, 73, 50, 0.08);
 }
 
+.form-group input:disabled {
+    background: #f3f0ea;
+    border-style: dashed;
+    color: var(--muted);
+    -webkit-text-fill-color: var(--muted);
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.form-hint {
+    font-size: 11px;
+    color: var(--muted);
+}
+
 .auth-options {
     display: flex;
     justify-content: space-between;
