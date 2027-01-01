@@ -8,7 +8,14 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PizzaRepository extends JpaRepository<Pizza, Long> {
+    // For users
+    @EntityGraph(attributePaths = {"tags"})
+    List<Pizza> findByDeletedAtIsNullOrderByIdAsc();
 
+    @EntityGraph(attributePaths = {"ingredients", "tags"})
+    Optional<Pizza> findBySlugAndDeletedAtIsNull(String slug);
+
+    // For managers (including deleted)
     @EntityGraph(attributePaths = {"ingredients", "tags"})
     List<Pizza> findAllByOrderByIdAsc();
 
