@@ -7,33 +7,19 @@
         <section class="auth-card">
             <div class="auth-heading">
                 <h1>Overenie e-mailu</h1>
-                <p>Na vašu e-mailovú adresu sme odoslali overovací kód.</p>
+                <p th:unless="${verificationError}">Kliknutím na tlačidlo potvrďte svoju e-mailovú adresu.</p>
             </div>
 
+            <div class="auth-message auth-message-error"
+                 role="alert" th:if="${verificationError}"
+                 th:text="${verificationError}"></div>
+
             <form class="auth-form"
+                  th:unless="${verificationError}"
                   th:action="@{/auth/verify-email}"
                   method="post">
 
-                <div class="auth-message auth-message-error"
-                     role="alert" th:if="${verificationError}"
-                     th:text="${verificationError}"></div>
-
-                <div class="auth-message auth-message-success"
-                     role="status" th:if="${verificationSuccess}">
-                    E-mailová adresa bola úspešne overená.
-                </div>
-
-                <div class="form-group">
-                    <label for="code">Overovací kód</label>
-                    <input type="text"
-                           id="code"
-                           name="code"
-                           placeholder="Zadajte 6-miestny kód"
-                           maxlength="6"
-                           inputmode="numeric"
-                           pattern="[0-9]{6}"
-                           required />
-                </div>
+                <input type="hidden" name="token" th:value="${token}" />
 
                 <button type="submit" class="auth-submit">
                     Overiť e-mail
@@ -41,9 +27,8 @@
             </form>
 
             <div class="auth-bottom">
-                <a th:href="@{/auth/resend-verification}"
-                   class="auth-link">
-                    Odoslať nový kód
+                <a th:href="@{/auth/resend-verification}" class="auth-link">
+                    Odoslať nový odkaz
                 </a>
             </div>
         </section>

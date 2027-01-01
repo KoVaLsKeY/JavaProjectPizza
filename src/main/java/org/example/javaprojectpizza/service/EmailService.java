@@ -49,4 +49,16 @@ public class EmailService {
 
         sendEmail(to, "Obnovenie hesla", html);
     }
+
+    public void sendVerificationEmail(String to, String verificationUrl) {
+        Context context = new Context();
+        context.setVariable("verificationUrl", verificationUrl);
+
+        String html = templateEngine.process(
+                "email/verify-email",
+                context
+        );
+
+        sendEmail(to, "Overenie e-mailu", html);
+    }
 }

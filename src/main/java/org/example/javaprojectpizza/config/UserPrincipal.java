@@ -15,12 +15,14 @@ public class UserPrincipal implements UserDetails {
     private final String email;
     private final String passwordHash;
     private final UserRole role;
+    private final boolean emailVerified;
 
     public UserPrincipal(User user) {
         this.id = user.getId();
         this.email = user.getEmail();
         this.passwordHash = user.getPasswordHash();
         this.role = user.getRole();
+        this.emailVerified = user.isEmailVerified();
     }
 
     @Override
@@ -38,6 +40,11 @@ public class UserPrincipal implements UserDetails {
     @Override
     public String getUsername() {
         return email;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return emailVerified;
     }
 
     public Long getId() {

@@ -8,14 +8,14 @@ USE `pizzeria`;
 -- ==========================================================
 
 -- 1. Users
-INSERT INTO `user` (`id`, `first_name`, `last_name`, `email`, `phone_number`, `password_hash`, `address`, `created_at`, `updated_at`, `deleted_at`, `role`) VALUES
-(1, 'Martin', 'Novák', 'martin.novak@pizzeria.sk', '+421901111111', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trieda A. Hlinku 1, 949 01 Nitra', NOW(), NOW(), NULL, 'CUSTOMER'),
-(2, 'Lucia', 'Kováčová', 'lucia.kovacova@pizzeria.sk', '+421902222222', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Štefánikova trieda 15, 949 01 Nitra', NOW(), NOW(), NULL, 'CUSTOMER'),
-(3, 'Peter', 'Horváth', 'peter.horvath@pizzeria.sk', '+421903333333', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Mostná 12, 949 01 Nitra', NOW(), NOW(), NULL, 'COOK'),
-(4, 'Jana', 'Vargová', 'jana.vargova@pizzeria.sk', '+421904444444', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Kupecká 8, 949 01 Nitra', NOW(), NOW(), NULL, 'COOK'),
-(5, 'Tomáš', 'Baláž', 'tomas.balaz@pizzeria.sk', '+421905555555', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Chrenovská 22, 949 01 Nitra', NOW(), NOW(), NULL, 'COURIER'),
-(6, 'Marek', 'Tóth', 'marek.toth@pizzeria.sk', '+421906666666', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Klokočina 44, 949 11 Nitra', NOW(), NOW(), NULL, 'COURIER'),
-(7, 'Admin', 'Pizzeria', 'admin@pizzeria.sk', '+421907777777', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trieda A. Hlinku 1, 949 01 Nitra', NOW(), NOW(), NULL, 'MANAGER');
+INSERT INTO `user` (`id`, `first_name`, `last_name`, `email`, `phone_number`, `password_hash`, `address`, `created_at`, `updated_at`, `deleted_at`, `email_verified_at`, `role`) VALUES
+(1, 'Martin', 'Novák', 'martin.novak@pizzeria.sk', '+421901111111', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trieda A. Hlinku 1, 949 01 Nitra', NOW(), NOW(), NULL, NULL, 'CUSTOMER'),
+(2, 'Lucia', 'Kováčová', 'lucia.kovacova@pizzeria.sk', '+421902222222', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Štefánikova trieda 15, 949 01 Nitra', NOW(), NOW(), NULL, NOW(), 'CUSTOMER'),
+(3, 'Peter', 'Horváth', 'peter.horvath@pizzeria.sk', '+421903333333', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Mostná 12, 949 01 Nitra', NOW(), NOW(), NULL, NOW(), 'COOK'),
+(4, 'Jana', 'Vargová', 'jana.vargova@pizzeria.sk', '+421904444444', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Kupecká 8, 949 01 Nitra', NOW(), NOW(), NULL, NOW(), 'COOK'),
+(5, 'Tomáš', 'Baláž', 'tomas.balaz@pizzeria.sk', '+421905555555', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Chrenovská 22, 949 01 Nitra', NOW(), NOW(), NULL, NOW(), 'COURIER'),
+(6, 'Marek', 'Tóth', 'marek.toth@pizzeria.sk', '+421906666666', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Klokočina 44, 949 11 Nitra', NOW(), NOW(), NULL, NOW(), 'COURIER'),
+(7, 'Admin', 'Pizzeria', 'admin@pizzeria.sk', '+421907777777', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trieda A. Hlinku 1, 949 01 Nitra', NOW(), NOW(), NULL, NOW(), 'MANAGER');
 
 -- 2. Sizes
 INSERT INTO `size`
