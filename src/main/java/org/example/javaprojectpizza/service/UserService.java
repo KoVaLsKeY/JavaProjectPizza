@@ -9,6 +9,7 @@ import org.example.javaprojectpizza.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.example.javaprojectpizza.dto.user.ProfileForm;
 
 @Service
 public class UserService {
@@ -40,5 +41,28 @@ public class UserService {
         user.setPhoneNumber(form.getPhone());
 
         userRepository.save(user);
+    }
+
+    @Transactional(readOnly = true)
+    public ProfileForm findProfileForm(Long userId) {
+        return ProfileForm.from(findUser(userId));
+    }
+
+    @Transactional
+    public void updateProfile(Long userId, ProfileForm form) {
+        User user = findUser(userId);
+        String address = form.getAddress();
+
+        user.setFirstName(form.getFirstName().trim());
+        user.setLastName(form.getLastName().trim());
+        user.setPhoneNumber(form.getPhone());
+        user.setAddress(address == null || address.isBlank() ? null : address.trim());
+
+        userRepository.save(user);
+    }
+
+    private User findUser(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Používateľ nebol nájdený."));
     }
 }
