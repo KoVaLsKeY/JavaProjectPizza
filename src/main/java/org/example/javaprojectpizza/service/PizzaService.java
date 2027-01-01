@@ -103,11 +103,16 @@ public class PizzaService {
                         pizza.getIngredients().stream()
                                 .filter(i -> !i.isDeleted())
                                 .sorted(Comparator.comparing(Ingredient::getId))
-                                .map(i -> new PizzaDetailDto.IngredientView(i.getName(), i.getDescription()))
+                                .map(i -> new PizzaDetailDto.IngredientView(
+                                        i.getName(),
+                                        i.getDescription(),
+                                        i.getImageUrl()
+                                ))
                                 .toList(),
                         sizePriceRepository.findByPizzaIdOrderBySizeDiameterCmAsc(pizza.getId()).stream()
                                 .filter(sp -> !sp.getSize().isDeleted())
                                 .map(sp -> new PizzaDetailDto.SizePriceView(
+                                        sp.getSize().getId(),
                                         sp.getSize().getName(),
                                         sp.getSize().getDiameterCm(),
                                         sp.getPrice()

@@ -12,9 +12,9 @@ public record PizzaDetailDto(
         List<IngredientView> ingredients,
         List<SizePriceView> sizePrices
 ) {
-    public record IngredientView(String name, String description) {
+    public record IngredientView(String name, String description, String imageUrl) {
     }
 
-    public record SizePriceView(String sizeName, Short diameterCm, BigDecimal price) {
+    public record SizePriceView(Long sizeId, String sizeName, Short diameterCm, BigDecimal price) {
     }
 }
