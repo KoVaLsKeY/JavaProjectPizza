@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS `pizzeria`.`user` (
   `created_at` DATETIME NOT NULL,
   `updated_at` DATETIME NOT NULL,
   `deleted_at` DATETIME NULL,
+  `email_verified_at` DATETIME NULL,
   `role` ENUM('CUSTOMER', 'MANAGER', 'COOK', 'COURIER') NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE INDEX `email_UNIQUE` (`email` ASC) VISIBLE)

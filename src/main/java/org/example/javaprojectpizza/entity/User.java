@@ -47,6 +47,9 @@ public class User {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
+    @Column(name = "email_verified_at")
+    private LocalDateTime emailVerifiedAt;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, columnDefinition = "ENUM('CUSTOMER', 'COURIER', 'COOK', 'MANAGER')")
     private UserRole role = UserRole.CUSTOMER;
@@ -188,6 +191,18 @@ public class User {
 
     public List<UserOrder> getCourierOrders() {
         return courierOrders;
+    }
+
+    public LocalDateTime getEmailVerifiedAt() {
+        return emailVerifiedAt;
+    }
+
+    public void setEmailVerifiedAt(LocalDateTime emailVerifiedAt) {
+        this.emailVerifiedAt = emailVerifiedAt;
+    }
+
+    public boolean isEmailVerified() {
+        return emailVerifiedAt != null;
     }
 
     // Soft delete metódy

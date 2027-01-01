@@ -81,12 +81,11 @@ public class AuthTokenService {
         );
     }
 
-    @Transactional
-    public AuthToken consumePasswordResetToken(String rawToken) {
+    private AuthToken consumeToken(String rawToken, AuthTokenType type) {
         String hashedToken = hashToken(rawToken);
 
         AuthToken authToken = authTokenRepository
-                .findByTokenAndType(hashedToken, AuthTokenType.PASSWORD_RESET)
+                .findByTokenAndType(hashedToken, type)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid token"));
 
         if (authToken.isRevoked() || !authToken.getExpiresAt().isAfter(LocalDateTime.now())) {
@@ -97,5 +96,15 @@ public class AuthTokenService {
         authTokenRepository.save(authToken);
 
         return authToken;
+    }
+
+    @Transactional
+    public AuthToken consumePasswordResetToken(String rawToken) {
+        return consumeToken(rawToken, AuthTokenType.PASSWORD_RESET);
+    }
+
+    @Transactional
+    public AuthToken consumeEmailVerificationToken(String rawToken) {
+        return consumeToken(rawToken, AuthTokenType.EMAIL_VERIFICATION);
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.servlet.FlashMap;
 import org.springframework.web.servlet.support.SessionFlashMapManager;
+import org.springframework.security.authentication.DisabledException;
 
 @Configuration
 public class SecurityConfig {
@@ -57,7 +58,10 @@ public class SecurityConfig {
                             }
                         })
                         .failureHandler((request, response, exception) -> {
-                            addFlashAttribute(request, response, "loginError");
+                            String attributeName = exception instanceof DisabledException
+                                    ? "emailNotVerified"
+                                    : "loginError";
+                            addFlashAttribute(request, response, attributeName);
                             response.sendRedirect("/auth/login");
                         })
                         .permitAll()

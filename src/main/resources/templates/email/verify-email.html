@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h1>Overenie e-mailu</h1>
+
+<p>Ďakujeme za registráciu. Potvrďte prosím svoju e-mailovú adresu. Odkaz je platný 24 hodín.</p>
+
+<a th:href="${verificationUrl}">
+    Overiť e-mail
+</a>
+</body>
+</html>

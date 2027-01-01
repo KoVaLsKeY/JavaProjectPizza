@@ -18,7 +18,14 @@
                     Odhlásenie prebehlo úspešne.
                 </div>
                 <div class="auth-message auth-message-success" role="status" th:if="${registerSuccess}">
-                    Účet bol vytvorený. Môžete sa prihlásiť.
+                    Účet bol vytvorený. Poslali sme vám e-mail s odkazom na overenie adresy.
+                </div>
+                <div class="auth-message auth-message-success" role="status" th:if="${verificationSuccess}">
+                    E-mailová adresa bola úspešne overená. Môžete sa prihlásiť.
+                </div>
+                <div class="auth-message auth-message-error" role="alert" th:if="${emailNotVerified}">
+                    Najprv si overte e-mailovú adresu.
+                    <a th:href="@{/auth/resend-verification}" class="auth-link">Odoslať nový odkaz</a>
                 </div>
                 <div class="auth-message auth-message-error" role="alert" th:if="${loginError}">
                     Nesprávny email alebo heslo.
